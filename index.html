@@ -1,27 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snake Game</title>
+  <meta name="description" content="极简黑白橙风格的贪吃蛇小游戏，支持穿墙模式、速度切换、本地最高分与触控操作。" />
+  <title>贪吃蛇 · Linus</title>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {
+      // 存储不可用时使用默认深色主题
+    }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="game-wrap">
-    <h1>Snake</h1>
-    <div class="hud">
-      <p>Score: <span id="score">0</span></p>
-      <button id="restartBtn" type="button">Restart</button>
-    </div>
-    <div class="options">
-      <label>
-        <input type="checkbox" id="wrapAroundCheckbox" />
-        启用穿墙模式
-      </label>
-    </div>
-    <canvas id="gameCanvas" width="400" height="400" aria-label="Snake game board"></canvas>
-    <p class="hint">方向键或WASD操作。按Enter开始，按P暂停</p>
-    <p id="message" class="message"></p>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back-link" href="https://Lineus.github.io/#games">← 返回主页</a>
+      <div class="topbar-actions">
+        <button class="ctrl-btn" id="soundToggle" type="button" aria-pressed="true">音效：开</button>
+        <button class="ctrl-btn" id="themeToggle" type="button">浅色模式</button>
+      </div>
+    </header>
+
+    <section class="game-card">
+      <div class="card-head">
+        <div>
+          <p class="kicker">ARCADE</p>
+          <h1>贪吃蛇</h1>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <span class="stat-label">当前分数</span>
+            <strong class="stat-value" id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">最高记录</span>
+            <strong class="stat-value stat-value--accent" id="bestScore">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="options-group">
+          <label class="toggle-check">
+            <input type="checkbox" id="wrapAroundCheckbox" />
+            <span>穿墙模式</span>
+          </label>
+          <div class="speed-group" role="group" aria-label="游戏速度">
+            <button type="button" class="speed-btn" data-speed="160" aria-pressed="false">慢速</button>
+            <button type="button" class="speed-btn" data-speed="120" aria-pressed="true">标准</button>
+            <button type="button" class="speed-btn" data-speed="85" aria-pressed="false">疾速</button>
+          </div>
+        </div>
+        <div class="action-group">
+          <button class="ctrl-btn" id="pauseBtn" type="button" disabled>暂停</button>
+          <button class="ctrl-btn ctrl-btn--primary" id="restartBtn" type="button">重新开始</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="gameCanvas" width="440" height="440" aria-label="贪吃蛇棋盘"></canvas>
+        <div class="stage-overlay" id="stageOverlay">
+          <p class="overlay-title" id="overlayTitle">准备开始</p>
+          <p class="overlay-sub" id="overlaySub">按 Enter / 方向键开始，P 暂停</p>
+          <button class="ctrl-btn ctrl-btn--primary" id="overlayAction" type="button">开始游戏</button>
+        </div>
+      </div>
+
+      <div class="touch-pad" aria-label="触控方向键">
+        <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="向上">↑</button>
+        <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="向左">←</button>
+        <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="向下">↓</button>
+        <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="向右">→</button>
+      </div>
+
+      <p class="hint">方向键 / WASD 控制移动 · 空格或 P 暂停 · Enter 开始或重开 · 移动端支持画布滑动</p>
+    </section>
   </main>
 
   <script src="script.js"></script>
